@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>De mí para ti</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Mensajes Flotantes -->
+        <div class="floating-message">Te amo</div>
+        <div class="floating-message">Siempre</div>
+        <div class="floating-message">Mi amor</div>
+        <div class="floating-message">Juntos</div>
+        <div class="floating-message">Por siempre</div>
+        <div class="floating-message">Eres única</div>
+        <div class="floating-message">Mi vida</div>
+        <div class="floating-message">Contigo</div>
+        <div class="floating-message">Eternamente</div>
+        <div class="floating-message">Mi corazón</div>
+
+        <!-- Tarjeta Principal -->
+        <div class="main-card">
+            <div class="image-container">
+                <div class="profile-image">
+                    <img src="Img/RM.jpg" alt="Imagen de perfil" onerror="this.parentElement.innerHTML='Imagen'">
+                </div>
+            </div>
+
+            <div class="header">
+                <h1>De mí para ti</h1>
+            </div>
+
+            <div class="message-line">
+                <p class="message-text">Cada día a tu lado es un regalo que atesoro con todo mi corazón. Eres la luz que ilumina mis mañanas y la paz que acompaña mis noches.</p>
+            </div>
+
+            <div class="message-line">
+                <p class="message-text">Prometo estar contigo en cada paso del camino, apoyarte en tus sueños, celebrar tus triunfos y ser tu refugio en los momentos difíciles.</p>
+            </div>
+
+            <div class="message-line">
+                <p class="message-text">Tu sonrisa es mi motivación diaria, y tu felicidad es mi mayor deseo. Contigo he descubierto lo que significa amar de verdad.</p>
+            </div>
+
+            <div class="message-line">
+                <p class="message-text">Gracias por elegirme cada día, por tu paciencia, tu comprensión y por hacer de mi vida algo extraordinario con tu presencia.</p>
+            </div>
+
+            <div class="message-line">
+                <p class="message-text">Que nuestro amor crezca más fuerte con cada amanecer, y que juntos construyamos un futuro lleno de momentos inolvidables y amor infinito.</p>
+            </div>
+
+            <div class="footer">
+                <div class="heart-button" id="heartBtn"></div>
+                <div class="status">Aún no se ha acabado</div>
+                <div class="arrow" id="arrowBtn"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <div class="close-button" id="closeBtn"></div>
+            
+            <p class="modal-text">A día de hoy estamos lejos y sin duda los días han empezado a estar llenos de presión pero de todas maneras estoy aquí solo un mensaje sin importar la hora ni el día porque mantener mi compromiso de estar contigo sea en las buenas y en las malas.</p>
+
+            <p class="modal-text">Mi manera de expresar cariño y atención talvez no sea la que esperabas siendo recibir un abrazo, una sonrisa, elogios y si de hecho son varias veces que me he olvidado de decirlo en persona también sé que escribirlo en mensajes no tiene el mismo efecto que decirlo a una persona mirándote a los ojos.</p>
+
+            <p class="modal-text">En una próxima ¿Cita? ¿Salida? ¿Llamada? sea cual sea la razón te digo la más mínima oportunidad te lo diré sin miedo esperando que ese momento no te incomode mi presencia o la de los demás.</p>
+        </div>
+    </div>
+
+    <script>
+        // Función para posicionar mensajes flotantes alrededor de la tarjeta
+        function randomizeFloatingMessages() {
+            const floatingMessages = document.querySelectorAll('.floating-message');
+            const mainCard = document.querySelector('.main-card');
+            const cardRect = mainCard.getBoundingClientRect();
+            const container = document.querySelector('.container');
+            const containerRect = container.getBoundingClientRect();
+            
+            const occupiedSpaces = [];
+
+            floatingMessages.forEach((msg, index) => {
+                let top, left, isValid;
+                let attempts = 0;
+                const maxAttempts = 100;
+
+                const msgWidth = msg.offsetWidth || 150;
+                const msgHeight = msg.offsetHeight || 50;
+
+                do {
+                    // Generar posiciones alrededor de la tarjeta (no encima)
+                    const side = Math.floor(Math.random() * 4); // 0: arriba, 1: derecha, 2: abajo, 3: izquierda
+                    
+                    if (side === 0) { // Arriba
+                        top = Math.random() * (cardRect.top - containerRect.top - msgHeight - 20);
+                        left = Math.random() * (containerRect.width - msgWidth);
+                    } else if (side === 1) { // Derecha
+                        top = Math.random() * (containerRect.height - msgHeight);
+                        left = cardRect.right - containerRect.left + 20 + Math.random() * (containerRect.width - (cardRect.right - containerRect.left) - msgWidth - 40);
+                    } else if (side === 2) { // Abajo
+                        top = cardRect.bottom - containerRect.top + 20 + Math.random() * (containerRect.height - (cardRect.bottom - containerRect.top) - msgHeight - 40);
+                        left = Math.random() * (containerRect.width - msgWidth);
+                    } else { // Izquierda
+                        top = Math.random() * (containerRect.height - msgHeight);
+                        left = Math.random() * (cardRect.left - containerRect.left - msgWidth - 20);
+                    }
+
+                    const msgLeft = left;
+                    const msgTop = top;
+                    const msgRight = msgLeft + msgWidth;
+                    const msgBottom = msgTop + msgHeight;
+
+                    const cardLeft = cardRect.left - containerRect.left;
+                    const cardTop = cardRect.top - containerRect.top;
+                    const cardRight = cardRect.right - containerRect.left;
+                    const cardBottom = cardRect.bottom - containerRect.top;
+
+                    // Verificar que no se superpone con la tarjeta (con margen de 30px)
+                    const notOverCard = !(
+                        msgRight > cardLeft - 30 &&
+                        msgLeft < cardRight + 30 &&
+                        msgBottom > cardTop - 30 &&
+                        msgTop < cardBottom + 30
+                    );
+
+                    // Verificar que está dentro del contenedor
+                    const insideContainer = msgLeft >= 0 && msgTop >= 0 && 
+                              msgRight <= containerRect.width && 
+                              msgBottom <= containerRect.height;
+
+                    // Verificar que no se superpone con otros mensajes (margen de 20px)
+                    const notOverOthers = occupiedSpaces.every(space => {
+                        return !(
+                            msgRight > space.left - 20 &&
+                            msgLeft < space.right + 20 &&
+                            msgBottom > space.top - 20 &&
+                            msgTop < space.bottom + 20
+                        );
+                    });
+
+                    isValid = notOverCard && insideContainer && notOverOthers;
+
+                    attempts++;
+                } while (!isValid && attempts < maxAttempts);
+
+                if (isValid) {
+                    msg.style.top = top + 'px';
+                    msg.style.left = left + 'px';
+                    msg.style.right = 'auto';
+                    msg.style.display = 'block';
+                    
+                    // Guardar el espacio ocupado
+                    occupiedSpaces.push({
+                        left: left,
+                        right: left + msgWidth,
+                        top: top,
+                        bottom: top + msgHeight
+                    });
+                } else {
+                    msg.style.display = 'none';
+                }
+            });
+        }
+
+        // Inicializar posiciones
+        setTimeout(() => {
+            randomizeFloatingMessages();
+            showMessagesOneByOne();
+        }, 100);
+
+        // Reposicionar al cambiar tamaño de ventana
+        let resizeTimeout;
+        window.addEventListener('resize', () => {
+            clearTimeout(resizeTimeout);
+            resizeTimeout = setTimeout(() => {
+                const messages = document.querySelectorAll('.floating-message');
+                messages.forEach(msg => {
+                    msg.classList.remove('visible');
+                    msg.style.display = 'block';
+                });
+                setTimeout(() => {
+                    randomizeFloatingMessages();
+                    showMessagesOneByOne();
+                }, 100);
+            }, 250);
+        });
+
+        const floatingMessages = document.querySelectorAll('.floating-message');
+
+        // Mostrar mensajes uno por uno al inicio
+        function showMessagesOneByOne() {
+            floatingMessages.forEach((msg, index) => {
+                setTimeout(() => {
+                    if (msg.style.display !== 'none') {
+                        msg.classList.add('visible');
+                    }
+                }, index * 600);
+            });
+        }
+
+        // Efecto de fade para varios mensajes a la vez
+        function smoothFadeEffect() {
+            const messagesToFade = 3; // Cantidad de mensajes que desaparecerán a la vez
+            let startIndex = 0;
+
+            function fadeMultipleMessages() {
+                const visibleMessages = Array.from(floatingMessages).filter(msg => 
+                    msg.style.display !== 'none' && msg.classList.contains('visible')
+                );
+                
+                if (visibleMessages.length === 0) return;
+
+                // Seleccionar varios mensajes para hacer fade
+                for (let i = 0; i < messagesToFade && i < visibleMessages.length; i++) {
+                    const msgIndex = (startIndex + i) % visibleMessages.length;
+                    const msg = visibleMessages[msgIndex];
+                    
+                    setTimeout(() => {
+                        msg.style.transition = 'opacity 2s ease-in-out';
+                        msg.classList.remove('visible');
+                    }, i * 400); // Desfase entre cada mensaje
+                }
+
+                // Reposicionar y mostrar después de que todos hayan desaparecido
+                setTimeout(() => {
+                    randomizeFloatingMessages();
+                    
+                    setTimeout(() => {
+                        const newVisibleMessages = Array.from(floatingMessages).filter(msg => 
+                            msg.style.display !== 'none'
+                        );
+                        
+                        for (let i = 0; i < messagesToFade && i < newVisibleMessages.length; i++) {
+                            const msgIndex = (startIndex + i) % newVisibleMessages.length;
+                            const msg = newVisibleMessages[msgIndex];
+                            
+                            setTimeout(() => {
+                                msg.classList.add('visible');
+                            }, i * 400);
+                        }
+                    }, 500);
+                }, 2500);
+
+                startIndex = (startIndex + messagesToFade) % floatingMessages.length;
+                setTimeout(fadeMultipleMessages, 8000); // Esperar 8 segundos antes del próximo ciclo
+            }
+
+            setTimeout(fadeMultipleMessages, 10000); // Comenzar después de 10 segundos
+        }
+
+        smoothFadeEffect();
+
+        // Modal functionality
+        const modal = document.getElementById('modal');
+        const heartBtn = document.getElementById('heartBtn');
+        const closeBtn = document.getElementById('closeBtn');
+        const arrowBtn = document.getElementById('arrowBtn');
+
+        heartBtn.addEventListener('click', () => {
+            modal.classList.add('show');
+            document.body.style.overflow = 'hidden';
+        });
+
+        closeBtn.addEventListener('click', () => {
+            modal.classList.remove('show');
+            document.body.style.overflow = 'auto';
+        });
+
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.classList.remove('show');
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        // Arrow button navigation
+        arrowBtn.addEventListener('click', () => {
+            window.location.href = 'Carta.html';
+        });
+    </script>
+</body>
+</html>

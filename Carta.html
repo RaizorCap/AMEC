@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Hasta que llegue nuestro momento</title>
+  <link rel="stylesheet" href="Carta.css">
+</head>
+<body>
+  <div class="card">
+    <div class="back-button" onclick="window.location.href='index.html'">←</div>
+    <h1>Hasta que llegue nuestro momento</h1>
+
+    <div class="text-container typing" id="text"></div>
+
+    <div class="signature" id="signature">💖 Te amo — y te esperaré.</div>
+    <div class="heart">❤</div>
+  </div>
+
+  <script>
+    const message = `A veces la vida nos pide distancia, silencio o tiempo...
+Pero incluso en medio de eso, mi cariño no desaparece.
+Solo cambia de forma, se vuelve más paciente, más fuerte.
+
+Prometí esperarte y seguir caminando.
+No desde la tristeza, sino desde la fe.
+Porque cuando algo verdadero existe,
+el tiempo no lo borra, solo lo transforma.
+
+Puede que no hablemos cada día,
+pero te pienso en los pequeños detalles:
+en una canción, un atardecer, una frase.
+
+Y cuando llegue el momento correcto,
+sé que nuestras miradas volverán a encontrarse,
+con la misma ternura,
+pero con versiones mejores de nosotros mismos.
+
+Así que si alguna vez dudas,
+recuerda que aún hay un corazón esperándote,
+no para interrumpir tu camino,
+sino para caminar contigo cuando el tiempo lo permita.
+
+Hasta ese día, seguiré creciendo,
+con la esperanza de ser la razón de tu sonrisa.
+
+Te amo, y te amaré — sin prisa, sin pausa —
+hasta que llegue nuestro momento.`;
+
+    const textElement = document.getElementById('text');
+    let index = 0;
+
+    function typeText() {
+      if (index < message.length) {
+        textElement.textContent += message.charAt(index);
+        index++;
+        textElement.scrollTop = textElement.scrollHeight;
+        setTimeout(typeText, 40);
+      } else {
+        textElement.classList.remove('typing');
+        document.getElementById('signature').classList.add('visible');
+      }
+    }
+
+    window.onload = () => {
+      typeText();
+      createPetals();
+    };
+
+    function createPetals() {
+      const numPetals = 16;
+      for (let i = 0; i < numPetals; i++) {
+        const petal = document.createElement('div');
+        petal.classList.add('petal');
+        document.body.appendChild(petal);
+        const size = Math.random() * 10 + 8;
+        petal.style.width = `${size}px`;
+        petal.style.height = `${size}px`;
+        petal.style.left = `${Math.random() * 100}vw`;
+        petal.style.animationDuration = `${Math.random() * 7 + 6}s`;
+        petal.style.animationDelay = `${Math.random() * 5}s`;
+        petal.style.opacity = (Math.random() * 0.5 + 0.4).toString();
+        petal.style.transform = `rotate(${Math.random() * 360}deg)`;
+      }
+    }
+  </script>
+</body>
+</html>

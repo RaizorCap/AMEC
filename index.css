@@ -1,0 +1,514 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Georgia', serif;
+    background: linear-gradient(135deg, #ffeef8 0%, #ffe0f0 50%, #ffd6eb 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    overflow-x: hidden;
+}
+
+.container {
+    position: relative;
+    width: 100%;
+    max-width: 1200px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.floating-message {
+    position: absolute;
+    background: linear-gradient(145deg, #ffb8d8, #ffd6eb);
+    padding: 12px 28px;
+    border-radius: 50px;
+    border: 3px solid #ff9ec7;
+    box-shadow: 0 6px 20px rgba(255, 158, 199, 0.4);
+    font-size: 15px;
+    font-weight: 600;
+    color: #ff4d91;
+    text-shadow: 0px 1px 2px rgba(255, 255, 255, 0.5);
+    animation: float 4s ease-in-out infinite;
+    opacity: 0;
+    transition: opacity 2s ease-in-out, transform 2s ease-in-out;
+    white-space: nowrap;
+}
+
+.floating-message.visible {
+    opacity: 0.95;
+}
+
+@keyframes float {
+    0%, 100% { 
+        transform: translateY(0px) scale(1);
+    }
+    50% { 
+        transform: translateY(-10px) scale(1.02);
+    }
+}
+
+.main-card {
+    background: linear-gradient(to bottom, #ffffff, #fff5f9);
+    border: 4px solid #ff6ba8;
+    border-radius: 30px;
+    padding: 40px;
+    width: 100%;
+    max-width: 600px;
+    box-shadow: 0 15px 40px rgba(255, 107, 168, 0.4);
+    position: relative;
+    z-index: 10;
+}
+
+.image-container {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.profile-image {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    border: 5px solid #ff9ec7;
+    background: linear-gradient(135deg, #ffb8d8, #ffd6eb);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+    font-size: 18px;
+    color: #ff6ba8;
+    font-weight: bold;
+    box-shadow: 0 5px 15px rgba(255, 107, 168, 0.3);
+    overflow: hidden;
+}
+
+.profile-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.header h1 {
+    color: #ff6ba8;
+    font-size: 32px;
+    border-bottom: 4px solid #ff9ec7;
+    padding-bottom: 10px;
+    display: inline-block;
+}
+
+.message-line {
+    margin-bottom: 20px;
+}
+
+.message-text {
+    font-size: 18px;
+    color: #4a4a4a;
+    line-height: 1.6;
+}
+
+.footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 2px solid #ffb8d8;
+}
+
+.heart-button {
+    width: 70px;
+    height: 70px;
+    background: linear-gradient(145deg, #ff6ba8, #ff9ec7);
+    border: 4px solid #ff4d91;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(255, 107, 168, 0.4);
+}
+
+.heart-button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 8px 25px rgba(255, 107, 168, 0.6);
+}
+
+.heart-button::before {
+    content: "❤";
+    font-size: 35px;
+    color: white;
+    animation: heartbeat 1.5s ease-in-out infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    25% { transform: scale(1.2); }
+    50% { transform: scale(1); }
+}
+
+.status {
+    font-size: 16px;
+    color: #666;
+    font-style: italic;
+}
+
+.arrow {
+    width: 60px;
+    height: 60px;
+    border: 4px solid #ff6ba8;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: white;
+    box-shadow: 0 5px 15px rgba(255, 107, 168, 0.3);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.arrow:hover {
+    transform: scale(1.1);
+    box-shadow: 0 8px 20px rgba(255, 107, 168, 0.5);
+}
+
+.arrow::after {
+    content: "→";
+    font-size: 35px;
+    color: #ff6ba8;
+    font-weight: bold;
+}
+
+/* Modal Styles */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 1000;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    backdrop-filter: blur(5px);
+}
+
+.modal.show {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 1;
+}
+
+.modal-content {
+    background: linear-gradient(to bottom, #ffffff, #fff9fc);
+    border: 5px solid #ff6ba8;
+    border-radius: 30px;
+    padding: 40px;
+    max-width: 600px;
+    width: 90%;
+    max-height: 80vh;
+    overflow-y: auto;
+    position: relative;
+    box-shadow: 0 20px 60px rgba(255, 107, 168, 0.5);
+    transform: scale(0.7);
+    transition: transform 0.4s ease;
+}
+
+.modal.show .modal-content {
+    transform: scale(1);
+}
+
+.close-button {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #ff6ba8, #ff9ec7);
+    border: 3px solid #ff4d91;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(255, 107, 168, 0.4);
+}
+
+.close-button:hover {
+    transform: rotate(90deg) scale(1.1);
+    background: linear-gradient(145deg, #ff4d91, #ff6ba8);
+}
+
+.close-button::before,
+.close-button::after {
+    content: "";
+    position: absolute;
+    width: 20px;
+    height: 3px;
+    background: white;
+    border-radius: 2px;
+}
+
+.close-button::before {
+    transform: rotate(45deg);
+}
+
+.close-button::after {
+    transform: rotate(-45deg);
+}
+
+.modal-text {
+    font-size: 17px;
+    line-height: 1.8;
+    color: #4a4a4a;
+    margin-bottom: 20px;
+    text-align: justify;
+}
+
+.modal-text:last-child {
+    margin-bottom: 0;
+}
+
+/* Scrollbar personalizado */
+.modal-content::-webkit-scrollbar {
+    width: 8px;
+}
+
+.modal-content::-webkit-scrollbar-track {
+    background: #ffd6eb;
+    border-radius: 10px;
+}
+
+.modal-content::-webkit-scrollbar-thumb {
+    background: #ff6ba8;
+    border-radius: 10px;
+}
+
+/* Media Queries para Móviles */
+@media (max-width: 768px) {
+    body {
+        padding: 15px;
+    }
+
+    .container {
+        max-width: 100%;
+    }
+
+    .floating-message {
+        font-size: 11px;
+        padding: 8px 16px;
+        border-width: 2px;
+        border-radius: 40px;
+    }
+
+    .main-card {
+        padding: 30px 20px;
+        border-width: 3px;
+        border-radius: 25px;
+        max-width: 100%;
+    }
+
+    .profile-image {
+        width: 100px;
+        height: 100px;
+        border-width: 4px;
+    }
+
+    .image-container {
+        margin-bottom: 15px;
+    }
+
+    .header {
+        margin-bottom: 20px;
+    }
+
+    .header h1 {
+        font-size: 26px;
+        border-bottom-width: 3px;
+        padding-bottom: 8px;
+    }
+
+    .message-line {
+        margin-bottom: 15px;
+    }
+
+    .message-text {
+        font-size: 15px;
+        line-height: 1.7;
+    }
+
+    .footer {
+        margin-top: 20px;
+        padding-top: 15px;
+        flex-wrap: wrap;
+        gap: 15px;
+        justify-content: center;
+    }
+
+    .heart-button {
+        width: 60px;
+        height: 60px;
+        border-width: 3px;
+    }
+
+    .heart-button::before {
+        font-size: 30px;
+    }
+
+    .status {
+        font-size: 14px;
+        width: 100%;
+        text-align: center;
+        order: 3;
+    }
+
+    .arrow {
+        width: 50px;
+        height: 50px;
+        border-width: 3px;
+        border-radius: 12px;
+    }
+
+    .arrow::after {
+        font-size: 28px;
+    }
+
+    /* Modal en móviles */
+    .modal-content {
+        padding: 30px 20px;
+        max-width: 95%;
+        max-height: 85vh;
+        border-width: 4px;
+        border-radius: 25px;
+    }
+
+    .close-button {
+        width: 40px;
+        height: 40px;
+        top: 12px;
+        right: 12px;
+        border-width: 2px;
+    }
+
+    .close-button::before,
+    .close-button::after {
+        width: 16px;
+        height: 2px;
+    }
+
+    .modal-text {
+        font-size: 15px;
+        line-height: 1.7;
+        margin-bottom: 15px;
+    }
+
+    .modal-content::-webkit-scrollbar {
+        width: 6px;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+    }
+
+    .floating-message {
+        font-size: 10px;
+        padding: 6px 14px;
+    }
+
+    .main-card {
+        padding: 25px 15px;
+        border-radius: 20px;
+    }
+
+    .profile-image {
+        width: 90px;
+        height: 90px;
+        border-width: 3px;
+    }
+
+    .header h1 {
+        font-size: 22px;
+        padding-bottom: 6px;
+    }
+
+    .message-text {
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    .heart-button {
+        width: 55px;
+        height: 55px;
+    }
+
+    .heart-button::before {
+        font-size: 26px;
+    }
+
+    .status {
+        font-size: 13px;
+    }
+
+    .arrow {
+        width: 45px;
+        height: 45px;
+    }
+
+    .arrow::after {
+        font-size: 24px;
+    }
+
+    .modal-content {
+        padding: 25px 15px;
+        border-radius: 20px;
+    }
+
+    .modal-text {
+        font-size: 14px;
+        line-height: 1.6;
+    }
+}
+
+@media (max-width: 360px) {
+    .main-card {
+        padding: 20px 12px;
+    }
+
+    .header h1 {
+        font-size: 20px;
+    }
+
+    .message-text {
+        font-size: 13px;
+    }
+
+    .footer {
+        gap: 10px;
+    }
+
+    .heart-button,
+    .arrow {
+        width: 50px;
+        height: 50px;
+    }
+
+    .status {
+        font-size: 12px;
+    }
+}
